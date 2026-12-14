@@ -4,77 +4,205 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8F5F1">
+  <meta name="description" content="LAIMAŹ — Where dating finds direction.">
   <title>LAIMAŹ | Where dating finds direction</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
+    :root {
+      --ivory: #F8F5F1;
+      --paper: #FFFEFC;
+      --blush: #F1DFDC;
+      --blush-deep: #E8C9C6;
+      --taupe: #88776F;
+      --ink: #51443F;
+      --muted: #9B8D86;
+      --line: #E8DFD9;
+      --white: #FFFFFF;
+      --success: #557A65;
+      --error: #A34F55;
+      --shadow: 0 18px 55px rgba(91, 70, 61, .09);
+    }
+
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #fff4f8;
-      color: #39243a;
+      margin: 0;
       min-height: 100vh;
-      padding: 25px 15px;
-    }
-
-    .container {
-      max-width: 520px;
-      margin: 25px auto;
-      background: white;
-      padding: 35px 28px;
-      border-radius: 28px;
-      box-shadow: 0 12px 40px rgba(120, 50, 85, 0.08);
-    }
-
-    .brand {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .brand h1 {
-      color: #a83270;
-      font-size: 36px;
-      margin-bottom: 12px;
-    }
-
-    .heart {
-      font-size: 32px;
-    }
-
-    .tagline {
-      color: #806b80;
-      font-size: 17px;
-      line-height: 1.5;
-      margin-top: 12px;
-    }
-
-    .tabs {
+      padding: 28px 16px;
       display: flex;
-      gap: 10px;
-      margin: 28px 0 22px;
+      justify-content: center;
+      align-items: center;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 8%, rgba(241,223,220,.58), transparent 34%),
+        radial-gradient(ellipse at 92% 92%, rgba(232,201,198,.35), transparent 32%),
+        var(--ivory);
     }
 
-    .tab {
-      flex: 1;
-      border: none;
-      border-radius: 30px;
-      padding: 14px 8px;
-      background: #f4e4ed;
-      color: #814263;
-      font-size: 15px;
-      font-weight: bold;
+    button, input {
+      font: inherit;
+    }
+
+    button {
       cursor: pointer;
     }
 
-    .tab.active {
-      background: #a83270;
+    .page {
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid rgba(136,119,111,.17);
+      border-radius: 24px;
+      padding: 38px 34px 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(136,119,111,.17);
+      border-radius: 17px;
+      pointer-events: none;
+    }
+
+    .brand {
+      position: relative;
+      text-align: center;
+      padding: 10px 8px 25px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      height: 62px;
+      margin-bottom: 13px;
+      border: 1px solid var(--blush-deep);
+      border-radius: 50%;
+      color: var(--taupe);
+      font-size: 31px;
+      line-height: 1;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: clamp(34px, 8vw, 43px);
+      font-weight: 400;
+      letter-spacing: .19em;
+      color: var(--taupe);
+    }
+
+    .tagline {
+      margin: 12px 0 0;
+      font-size: 15px;
+      font-style: italic;
+      letter-spacing: .035em;
+      color: var(--muted);
+    }
+
+    .ornament {
+      width: 115px;
+      height: 1px;
+      margin: 21px auto 0;
+      background: var(--blush-deep);
+    }
+
+    .intro {
+      text-align: center;
+      margin: 5px 0 23px;
+    }
+
+    .intro h2 {
+      margin: 0 0 9px;
+      font-size: 25px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .methods {
+      display: grid;
+      gap: 11px;
+    }
+
+    .method {
+      width: 100%;
+      min-height: 51px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background .2s, border-color .2s;
+    }
+
+    .method:hover {
+      background: #FBF5F2;
+      border-color: var(--blush-deep);
+    }
+
+    .method.primary {
+      background: var(--taupe);
       color: white;
+      border-color: var(--taupe);
+    }
+
+    .method.primary:hover {
+      background: #75645D;
+    }
+
+    .method-symbol {
+      font-size: 19px;
+      font-weight: 400;
+    }
+
+    .separator {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin: 22px 0;
+      color: #B1A59F;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    .separator::before,
+    .separator::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
     }
 
     .form {
@@ -85,71 +213,121 @@
       display: block;
     }
 
+    .field {
+      margin: 15px 0;
+    }
+
     label {
       display: block;
-      font-size: 15px;
-      margin: 17px 0 8px;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+      font-size: 13px;
       font-weight: 600;
     }
 
     input {
       width: 100%;
-      padding: 15px;
-      border: 1.5px solid #e5cbd9;
-      border-radius: 13px;
-      font-size: 16px;
+      min-height: 49px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: white;
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+      font-size: 15px;
       outline: none;
-      background: #fff;
     }
 
     input:focus {
-      border-color: #a83270;
+      border-color: var(--taupe);
+      box-shadow: 0 0 0 3px rgba(136,119,111,.11);
     }
 
-    .check {
+    input::placeholder {
+      color: #B5AAA4;
+    }
+
+    .check-row {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      margin: 18px 0;
-      font-size: 13px;
-      line-height: 1.5;
-      color: #665466;
+      margin: 17px 0;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.6;
     }
 
-    .check input {
+    .check-row input {
       width: 17px;
+      min-height: 17px;
       height: 17px;
-      margin-top: 2px;
-      flex-shrink: 0;
+      margin: 1px 0 0;
+      flex: 0 0 17px;
+      accent-color: var(--taupe);
     }
 
-    .submit {
+    .form-submit {
       width: 100%;
-      padding: 16px;
+      min-height: 51px;
+      margin-top: 9px;
       border: none;
-      border-radius: 30px;
-      background: #a83270;
+      border-radius: 12px;
+      background: var(--taupe);
       color: white;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 20px;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
     }
 
-    .submit:disabled {
-      opacity: 0.6;
+    .form-submit:hover {
+      background: #75645D;
+    }
+
+    button:disabled {
+      opacity: .6;
       cursor: wait;
+    }
+
+    .back-button {
+      display: block;
+      width: 100%;
+      margin-top: 17px;
+      padding: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--taupe);
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+
+    .text-button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: var(--taupe);
+      text-decoration: underline;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+
+    .form-footer {
+      margin-top: 19px;
+      text-align: center;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 13px;
     }
 
     .message {
       display: none;
-      padding: 13px;
-      margin-top: 18px;
-      border-radius: 12px;
-      font-size: 14px;
-      line-height: 1.5;
-      background: #f8eaf1;
-      color: #713452;
+      margin-top: 17px;
+      padding: 13px 14px;
+      border-radius: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.6;
       overflow-wrap: anywhere;
     }
 
@@ -157,325 +335,639 @@
       display: block;
     }
 
-    .note {
+    .message.info {
+      background: #F2ECE7;
+      color: var(--ink);
+    }
+
+    .message.success {
+      background: #EAF2EC;
+      color: var(--success);
+    }
+
+    .message.error {
+      background: #F9ECEB;
+      color: var(--error);
+    }
+
+    .legal {
+      margin: 23px auto 0;
+      max-width: 340px;
       text-align: center;
-      color: #806b80;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .welcome-area {
+      display: none;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .welcome-area.active {
+      display: block;
+    }
+
+    .welcome-area h2 {
+      font-weight: 400;
+      font-size: 27px;
+    }
+
+    .welcome-area p {
+      color: var(--muted);
+      font-family: Arial, sans-serif;
       font-size: 14px;
       line-height: 1.7;
-      margin-top: 28px;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .welcome {
+    .small-note {
+      margin: 12px 0;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.6;
       text-align: center;
-      padding: 20px 0;
-    }
-
-    .welcome h2 {
-      color: #a83270;
-      margin-bottom: 15px;
     }
 
     @media (max-width: 420px) {
-      .container {
-        padding: 28px 20px;
+      body {
+        padding: 12px;
       }
 
-      .brand h1 {
-        font-size: 30px;
+      .card {
+        padding: 27px 21px 23px;
+        border-radius: 19px;
+      }
+
+      .card::before {
+        inset: 8px;
+      }
+
+      .brand-name {
+        font-size: 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
       }
     }
   </style>
 </head>
 
 <body>
+  <main class="page">
+    <section class="card">
 
-  <main class="container">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">✿</div>
+        <h1 class="brand-name">LAIMAŹ</h1>
+        <p class="tagline">Where dating finds direction.</p>
+        <div class="ornament"></div>
+      </header>
 
-    <div class="brand">
-      <h1>LAIMAŹ <span class="heart">♡</span></h1>
-      <p class="tagline">Where dating finds direction.</p>
-    </div>
-
-    <div id="authArea">
-
-      <div class="tabs">
-        <button class="tab active" id="signupTab" type="button"
-          onclick="showForm('signup')">Sign Up</button>
-
-        <button class="tab" id="loginTab" type="button"
-          onclick="showForm('login')">Log In</button>
-
-        <button class="tab" id="otpTab" type="button"
-          onclick="showForm('otp')">OTP</button>
-      </div>
-
-      <!-- SIGN UP -->
-      <form class="form active" id="signupForm">
-
-        <label for="fullName">Your name</label>
-        <input id="fullName" type="text"
-          placeholder="Enter your name" required>
-
-        <label for="signupEmail">Email address</label>
-        <input id="signupEmail" type="email"
-          placeholder="Enter your email" required>
-
-        <label for="signupPassword">Create password</label>
-        <input id="signupPassword" type="password"
-          placeholder="At least 8 characters"
-          minlength="8" required>
-
-        <label for="city">Your city</label>
-        <input id="city" type="text"
-          placeholder="e.g. Ranchi" required>
-
-        <div class="check">
-          <input type="checkbox" id="ageCheck" required>
-          <span>I confirm that I am 18 years or older.</span>
+      <section id="mainArea">
+        <div class="intro">
+          <h2>Begin something meaningful.</h2>
+          <p>Meet with intention. Connect at your own pace.</p>
         </div>
 
-        <div class="check">
-          <input type="checkbox" id="termsCheck" required>
-          <span>I agree to the community guidelines and privacy policy.</span>
+        <div id="homeMethods" class="methods">
+          <button class="method primary" id="openEmailSignup">
+            <span class="method-symbol">✉</span>
+            Continue with email
+          </button>
+
+          <button class="method" id="openPhone">
+            <span class="method-symbol">○</span>
+            Continue with phone
+          </button>
+
+          <button class="method" id="googleButton">
+            <span class="method-symbol">G</span>
+            Continue with Google
+          </button>
+
+          <button class="method" id="appleButton">
+            <span class="method-symbol">●</span>
+            Continue with Apple
+          </button>
         </div>
 
-        <button class="submit" type="submit">
-          Create Account
+        <div class="separator">OR</div>
+
+        <div id="loginChoice" class="form-footer">
+          Already have an account?
+          <button class="text-button" id="openLogin">Log in</button>
+        </div>
+
+        <!-- EMAIL SIGN UP -->
+        <form class="form" id="signupForm">
+          <div class="intro">
+            <h2>Create your account</h2>
+            <p>A few details to get started.</p>
+          </div>
+
+          <div class="field">
+            <label for="fullName">Your name</label>
+            <input id="fullName" type="text" maxlength="60"
+              autocomplete="name" placeholder="Enter your name" required>
+          </div>
+
+          <div class="field">
+            <label for="signupEmail">Email address</label>
+            <input id="signupEmail" type="email"
+              autocomplete="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="field">
+            <label for="signupPassword">Create password</label>
+            <input id="signupPassword" type="password"
+              minlength="8" autocomplete="new-password"
+              placeholder="At least 8 characters" required>
+          </div>
+
+          <label class="check-row">
+            <input id="ageCheck" type="checkbox" required>
+            <span>I confirm that I am 18 years of age or older.</span>
+          </label>
+
+          <label class="check-row">
+            <input id="termsCheck" type="checkbox" required>
+            <span>I agree to the LAIMAŹ terms and privacy practices.</span>
+          </label>
+
+          <button class="form-submit" type="submit">Create account</button>
+          <button class="back-button" type="button" data-home>
+            Back to options
+          </button>
+        </form>
+
+        <!-- EMAIL LOGIN -->
+        <form class="form" id="loginForm">
+          <div class="intro">
+            <h2>Welcome back</h2>
+            <p>Continue where your story left off.</p>
+          </div>
+
+          <div class="field">
+            <label for="loginEmail">Email address</label>
+            <input id="loginEmail" type="email"
+              autocomplete="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password"
+              autocomplete="current-password" placeholder="Your password" required>
+          </div>
+
+          <button class="form-submit" type="submit">Log in</button>
+
+          <p class="form-footer">
+            <button class="text-button" type="button" id="forgotPassword">
+              Forgot password?
+            </button>
+          </p>
+
+          <button class="back-button" type="button" data-home>
+            Back to options
+          </button>
+        </form>
+
+        <!-- PHONE OTP -->
+        <form class="form" id="phoneForm">
+          <div class="intro">
+            <h2>Continue with phone</h2>
+            <p>We'll send a one-time verification code.</p>
+          </div>
+
+          <div id="phoneEntry">
+            <div class="field">
+              <label for="phoneNumber">Phone number with country code</label>
+              <input id="phoneNumber" type="tel"
+                autocomplete="tel" placeholder="+91 98765 43210" required>
+            </div>
+            <button class="form-submit" type="submit">Send OTP</button>
+          </div>
+
+          <div id="phoneVerify" class="hidden">
+            <div class="field">
+              <label for="phoneCode">Verification code</label>
+              <input id="phoneCode" type="text" inputmode="numeric"
+                autocomplete="one-time-code" maxlength="10"
+                placeholder="Enter the code" required>
+            </div>
+            <button class="form-submit" id="verifyPhoneButton" type="button">
+              Verify and continue
+            </button>
+          </div>
+
+          <button class="back-button" type="button" data-home>
+            Back to options
+          </button>
+          <p class="small-note">
+            Phone sign-in requires SMS authentication to be enabled
+            and configured in Supabase.
+          </p>
+        </form>
+
+        <div id="message" class="message" role="status"
+          aria-live="polite"></div>
+      </section>
+
+      <!-- SIGNED IN -->
+      <section id="welcomeArea" class="welcome-area">
+        <h2>Welcome to LAIMAŹ.</h2>
+        <p id="welcomeText">Your account is connected.</p>
+        <button class="form-submit" id="logoutButton" type="button">
+          Log out
         </button>
-      </form>
+      </section>
 
-      <!-- LOGIN -->
-      <form class="form" id="loginForm">
+      <footer class="legal">
+        By continuing, you confirm that you are at least 18 years old.
+        Please review our Terms of Service and Privacy Policy before
+        public launch. We will add their final links before release.
+        Your personal information should never be shared publicly.
+      </footer>
 
-        <label for="loginEmail">Email address</label>
-        <input id="loginEmail" type="email"
-          placeholder="Enter your email" required>
-
-        <label for="loginPassword">Password</label>
-        <input id="loginPassword" type="password"
-          placeholder="Enter your password" required>
-
-        <button class="submit" type="submit">
-          Log In
-        </button>
-      </form>
-
-      <!-- OTP -->
-      <form class="form" id="otpForm">
-
-        <label for="otpEmail">Email address</label>
-        <input id="otpEmail" type="email"
-          placeholder="Enter your registered email" required>
-
-        <button class="submit" type="submit">
-          Send Sign-in Link
-        </button>
-
-        <p class="note">
-          We will send you a one-time sign-in link by email.
-        </p>
-      </form>
-
-      <div id="message" class="message" role="status"
-        aria-live="polite"></div>
-
-      <p class="note">
-        Your story is yours to share. Take your time and connect with intention.
-      </p>
-
-    </div>
-
-    <!-- LOGGED-IN SCREEN -->
-    <div id="welcomeArea" class="welcome hidden">
-      <h2>Welcome to LAIMAŹ!</h2>
-      <p id="welcomeText">You are signed in.</p>
-      <button class="submit" type="button" onclick="logout()">
-        Log Out
-      </button>
-    </div>
-
+    </section>
   </main>
 
   <script>
-    // SUPABASE CONNECTION
-      const SUPABASE_URL = "https://ugxjqhejxpwgcyfpnabj.supabase.co";
+    "use strict";
 
-    const SUPABASE_ANON_KEY =
-      "sb_publishable_VxPyPcDJYFoq8FbhbBKi7g_EQA-3o_g";
+    // LAIMAŹ DEVELOPMENT PROJECT
+    const SUPABASE_URL =
+      "https://bjlawwbkcmtbqykvdupv.supabase.co";
 
-    const client = window.supabase.createClient(
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_kt-__3ylOo_Q-KSKpFkpsw_bLLNdbiH";
+
+    const supabaseClient = window.supabase.createClient(
       SUPABASE_URL,
-      SUPABASE_ANON_KEY
+      SUPABASE_PUBLISHABLE_KEY,
+      {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
+      }
     );
 
-    const redirectUrl = "https://hercirclefounder.github.io/hercircle-app/auth.html";
+    const redirectUrl = window.location.origin +
+      window.location.pathname;
 
-    function showMessage(text) {
-      const box = document.getElementById("message");
-      box.textContent = text;
-      box.classList.add("show");
+    const mainArea = document.getElementById("mainArea");
+    const homeMethods = document.getElementById("homeMethods");
+    const loginChoice = document.getElementById("loginChoice");
+    const messageBox = document.getElementById("message");
+    const welcomeArea = document.getElementById("welcomeArea");
+
+    let pendingPhone = "";
+
+    function showMessage(text, type = "info") {
+      messageBox.textContent = text;
+      messageBox.className = "message show " + type;
     }
 
-    function showForm(name) {
+    function clearMessage() {
+      messageBox.textContent = "";
+      messageBox.className = "message";
+    }
+
+    function showScreen(name) {
+      clearMessage();
+
+      homeMethods.classList.toggle("hidden", name !== "home");
+      loginChoice.classList.toggle("hidden", name !== "home");
+
       document.querySelectorAll(".form").forEach(form => {
         form.classList.remove("active");
       });
 
-      document.querySelectorAll(".tab").forEach(tab => {
-        tab.classList.remove("active");
-      });
-
-      document.getElementById(name + "Form").classList.add("active");
-      document.getElementById(name + "Tab").classList.add("active");
-
-      document.getElementById("message").classList.remove("show");
+      if (name !== "home") {
+        const form = document.getElementById(name + "Form");
+        if (form) form.classList.add("active");
+      }
     }
 
-    function setLoading(form, loading) {
-      const button = form.querySelector("button[type='submit']");
+    function setButtonLoading(button, loading, originalText) {
       button.disabled = loading;
-      button.textContent = loading ? "Please wait..." :
-        (form.id === "signupForm" ? "Create Account" :
-        form.id === "loginForm" ? "Log In" : "Send Sign-in Link");
+      button.textContent = loading ? "Please wait..." : originalText;
     }
 
-    // SIGN UP
-    document.getElementById("signupForm")
-      .addEventListener("submit", async function(event) {
-
-      event.preventDefault();
-      const form = this;
-      setLoading(form, true);
-
-      const name = document.getElementById("fullName").value.trim();
-      const email = document.getElementById("signupEmail").value.trim();
-      const password = document.getElementById("signupPassword").value;
-      const city = document.getElementById("city").value.trim();
-
-      try {
-        const { data, error } = await client.auth.signUp({
-          email: email,
-          password: password,
-          options: {
-            data: {
-              full_name: name,
-              city: city
-            },
-            emailRedirectTo: redirectUrl
-          }
-        });
-
-        if (error) throw error;
-
-        showMessage(
-          "Account registration submitted! Please check your email " +
-          "and confirm your email address before logging in."
-        );
-
-        form.reset();
-
-      } catch (error) {
-        showMessage(error.message);
-      } finally {
-        setLoading(form, false);
-      }
-    });
-
-    // PASSWORD LOGIN
-    document.getElementById("loginForm")
-      .addEventListener("submit", async function(event) {
-
-      event.preventDefault();
-      const form = this;
-      setLoading(form, true);
-
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-
-      try {
-        const { data, error } = await client.auth.signInWithPassword({
-          email: email,
-          password: password
-        });
-
-        if (error) throw error;
-
-        showMessage("Login successful!");
-
-      } catch (error) {
-        showMessage(error.message);
-      } finally {
-        setLoading(form, false);
-      }
-    });
-
-    // EMAIL OTP / MAGIC LINK
-    document.getElementById("otpForm")
-      .addEventListener("submit", async function(event) {
-
-      event.preventDefault();
-      const form = this;
-      setLoading(form, true);
-
-      const email = document.getElementById("otpEmail").value.trim();
-
-      try {
-        const { error } = await client.auth.signInWithOtp({
-          email: email,
-          options: {
-            shouldCreateUser: false,
-            emailRedirectTo: redirectUrl
-          }
-        });
-
-        if (error) throw error;
-
-        showMessage(
-          "Sign-in link sent! Check your email and open the link to log in."
-        );
-
-      } catch (error) {
-        showMessage(error.message);
-      } finally {
-        setLoading(form, false);
-      }
-    });
-
-    // SHOW LOGGED-IN USER
     function showWelcome(user) {
-      document.getElementById("authArea").classList.add("hidden");
-      document.getElementById("welcomeArea").classList.remove("hidden");
+      mainArea.classList.add("hidden");
+      welcomeArea.classList.add("active");
 
-      const name = user.user_metadata?.full_name || user.email;
+      const displayName =
+        user.user_metadata?.full_name || user.email || user.phone || "there";
+
       document.getElementById("welcomeText").textContent =
-        "Welcome, " + name + ". Your LAIMAŹ account is connected.";
+        "Welcome, " + displayName +
+        ". Your LAIMAŹ development account is connected.";
     }
 
-    client.auth.onAuthStateChange((event, session) => {
-      if (session?.user) {
-        showWelcome(session.user);
-      } else {
-        document.getElementById("authArea").classList.remove("hidden");
-        document.getElementById("welcomeArea").classList.add("hidden");
-      }
+    function showSignedOut() {
+      mainArea.classList.remove("hidden");
+      welcomeArea.classList.remove("active");
+      showScreen("home");
+    }
+
+    document.getElementById("openEmailSignup").addEventListener(
+      "click", () => showScreen("signup")
+    );
+
+    document.getElementById("openLogin").addEventListener(
+      "click", () => showScreen("login")
+    );
+
+    document.getElementById("openPhone").addEventListener(
+      "click", () => showScreen("phone")
+    );
+
+    document.querySelectorAll("[data-home]").forEach(button => {
+      button.addEventListener("click", () => showScreen("home"));
     });
+
+    // EMAIL SIGN UP
+    document.getElementById("signupForm").addEventListener(
+      "submit", async event => {
+        event.preventDefault();
+
+        const form = event.currentTarget;
+        const button = form.querySelector("button[type='submit']");
+
+        if (!document.getElementById("ageCheck").checked) {
+          showMessage("You must be 18 or older to use LAIMAŹ.", "error");
+          return;
+        }
+
+        if (!document.getElementById("termsCheck").checked) {
+          showMessage("Please confirm the terms before continuing.", "error");
+          return;
+        }
+
+        const name = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("signupEmail").value.trim();
+        const password = document.getElementById("signupPassword").value;
+
+        if (name.length < 1 || name.length > 60) {
+          showMessage("Please enter a name between 1 and 60 characters.", "error");
+          return;
+        }
+
+        setButtonLoading(button, true, "Create account");
+
+        try {
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                full_name: name,
+                age_confirmed_18_plus: true
+              },
+              emailRedirectTo: redirectUrl
+            }
+          });
+
+          if (error) throw error;
+
+          if (data.session) {
+            showMessage("Your account has been created.", "success");
+          } else {
+            showMessage(
+              "Registration received. Please check your email to confirm your account.",
+              "success"
+            );
+          }
+
+          form.reset();
+
+        } catch (error) {
+          showMessage(error.message || "Registration could not be completed.", "error");
+        } finally {
+          setButtonLoading(button, false, "Create account");
+        }
+      }
+    );
+
+    // EMAIL PASSWORD LOGIN
+    document.getElementById("loginForm").addEventListener(
+      "submit", async event => {
+        event.preventDefault();
+
+        const form = event.currentTarget;
+        const button = form.querySelector("button[type='submit']");
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        setButtonLoading(button, true, "Log in");
+
+        try {
+          const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+              email,
+              password
+            });
+
+          if (error) throw error;
+
+          if (data.user) showWelcome(data.user);
+          showMessage("You are signed in.", "success");
+
+        } catch (error) {
+          showMessage(error.message || "Login could not be completed.", "error");
+        } finally {
+          setButtonLoading(button, false, "Log in");
+        }
+      }
+    );
+
+    // PASSWORD RESET
+    document.getElementById("forgotPassword").addEventListener(
+      "click", async () => {
+        const email = document.getElementById("loginEmail").value.trim();
+
+        if (!email) {
+          showMessage("Enter your email address first.", "error");
+          return;
+        }
+
+        try {
+          const { error } =
+            await supabaseClient.auth.resetPasswordForEmail(email, {
+              redirectTo: redirectUrl
+            });
+
+          if (error) throw error;
+
+          showMessage(
+            "If an account exists for that address, password-reset instructions will be sent.",
+            "success"
+          );
+        } catch (error) {
+          showMessage(error.message || "Password reset could not be requested.", "error");
+        }
+      }
+    );
+
+    // PHONE OTP: SEND
+    document.getElementById("phoneForm").addEventListener(
+      "submit", async event => {
+        event.preventDefault();
+
+        const phone = document.getElementById("phoneNumber").value.trim();
+        const button = document.querySelector("#phoneEntry button");
+
+        if (!phone.startsWith("+")) {
+          showMessage("Enter your phone number with its country code, such as +91.", "error");
+          return;
+        }
+
+        pendingPhone = phone;
+        setButtonLoading(button, true, "Send OTP");
+
+        try {
+          const { error } = await supabaseClient.auth.signInWithOtp({
+            phone,
+            options: {
+              shouldCreateUser: true
+            }
+          });
+
+          if (error) throw error;
+
+          document.getElementById("phoneEntry").classList.add("hidden");
+          document.getElementById("phoneVerify").classList.remove("hidden");
+
+          showMessage("If SMS authentication is configured, your verification code will arrive shortly.", "success");
+
+        } catch (error) {
+          showMessage(error.message || "Phone verification could not be started.", "error");
+        } finally {
+          setButtonLoading(button, false, "Send OTP");
+        }
+      }
+    );
+
+    // PHONE OTP: VERIFY
+    document.getElementById("verifyPhoneButton").addEventListener(
+      "click", async () => {
+        const token = document.getElementById("phoneCode").value.trim();
+        const button = document.getElementById("verifyPhoneButton");
+
+        if (!pendingPhone || !token) {
+          showMessage("Enter the verification code.", "error");
+          return;
+        }
+
+        setButtonLoading(button, true, "Verify and continue");
+
+        try {
+          const { data, error } = await supabaseClient.auth.verifyOtp({
+            phone: pendingPhone,
+            token,
+            type: "sms"
+          });
+
+          if (error) throw error;
+
+          if (data.user) showWelcome(data.user);
+          showMessage("Phone verified successfully.", "success");
+
+        } catch (error) {
+          showMessage(error.message || "The code could not be verified.", "error");
+        } finally {
+          setButtonLoading(button, false, "Verify and continue");
+        }
+      }
+    );
+
+    // GOOGLE AND APPLE OAUTH
+    async function startOAuth(provider) {
+      clearMessage();
+
+      try {
+        const { error } = await supabaseClient.auth.signInWithOAuth({
+          provider,
+          options: {
+            redirectTo: redirectUrl
+          }
+        });
+
+        if (error) throw error;
+
+      } catch (error) {
+        showMessage(
+          error.message ||
+          provider + " sign-in is not configured yet.",
+          "error"
+        );
+      }
+    }
+
+    document.getElementById("googleButton").addEventListener(
+      "click", () => startOAuth("google")
+    );
+
+    document.getElementById("appleButton").addEventListener(
+      "click", () => startOAuth("apple")
+    );
 
     // LOG OUT
-    async function logout() {
-      const { error } = await client.auth.signOut();
+    document.getElementById("logoutButton").addEventListener(
+      "click", async () => {
+        try {
+          const { error } = await supabaseClient.auth.signOut();
+          if (error) throw error;
+          showSignedOut();
+          showMessage("You have logged out.", "success");
+        } catch (error) {
+          showMessage(error.message || "Logout failed.", "error");
+        }
+      }
+    );
 
-      if (error) {
-        showMessage(error.message);
-      } else {
-        showForm("login");
-        showMessage("You have logged out.");
+    // RESTORE EXISTING SESSION
+    async function initialiseAuth() {
+      try {
+        const { data, error } = await supabaseClient.auth.getSession();
+
+        if (error) throw error;
+
+        if (data.session?.user) {
+          showWelcome(data.session.user);
+        } else {
+          showSignedOut();
+        }
+      } catch (error) {
+        showSignedOut();
+        showMessage("Authentication could not be initialised. Please refresh and try again.", "error");
       }
     }
-  </script>
 
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (session?.user) {
+        showWelcome(session.user);
+      } else if (event === "SIGNED_OUT") {
+        showSignedOut();
+      }
+    });
+
+    initialiseAuth();
+  </script>
 </body>
 </html>
