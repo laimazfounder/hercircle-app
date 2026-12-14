@@ -1,44 +1,596 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#241a24">
-  <meta name="description" content="LAIMAŹ is for intentional dating, genuine connection and relationships with a future in mind.">
+  <meta name="theme-color" content="#F8F5F1">
+  <meta name="description" content="LAIMAŹ — intentional dating, meaningful relationships and the possibility of a beautiful future.">
   <title>LAIMAŹ — Where dating finds direction</title>
+
   <style>
-    :root{--ink:#241a24;--muted:#766a75;--paper:#fffaf7;--rose:#b85c70;--rose-dark:#8f4057;--peach:#f5dfd5;--line:#eadbd5;--plum:#342437}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(80,50,60,.1);background:rgba(255,250,247,.92);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
-    .brand{font-family:Georgia,serif;font-size:29px;font-weight:700;letter-spacing:.08em}.brand span{color:var(--rose)}
-    nav{display:flex;align-items:center;gap:28px;font-size:14px;color:#5d505a}nav a:hover{color:var(--rose-dark)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border-radius:999px;background:var(--rose-dark);color:white;font-size:14px;font-weight:650;border:1px solid var(--rose-dark);transition:.2s}
-    .btn:hover{background:#743247;transform:translateY(-1px)}.btn.secondary{background:transparent;color:var(--plum);border-color:#c9aab0}.btn.secondary:hover{background:#f8ece9}
-    .hero{padding:92px 0 86px;background:radial-gradient(ellipse at 78% 24%,#f4d9d0 0,transparent 36%),linear-gradient(130deg,#fff8f3,#f7e9e6 58%,#eee5ef)}
-    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:750;color:var(--rose-dark)}
-    h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(44px,6vw,72px);line-height:1.04;letter-spacing:-.035em;margin:18px 0 22px;max-width:650px}
-    .hero p{font-size:18px;line-height:1.75;color:#665965;max-width:560px;margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}
-    .art{min-height:390px;border-radius:48% 48% 34px 34px;background:linear-gradient(155deg,#e9b8b1,#b56b78 54%,#65435c);position:relative;overflow:hidden;box-shadow:0 28px 65px rgba(91,48,67,.18)}
-    .art:before,.art:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.55);border-radius:50%;width:290px;height:290px;left:50%;top:50%;transform:translate(-50%,-50%)}
-    .art:after{width:210px;height:210px}.art-mark{position:absolute;inset:0;display:grid;place-items:center;color:#fff7f1;font-family:Georgia,serif;font-size:105px;font-style:italic;text-shadow:0 8px 35px rgba(50,20,35,.2)}
-    .art-note{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#fff5f1;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-    section{padding:76px 0}.section-head{text-align:center;max-width:690px;margin:0 auto 38px}.section-head h2{font:500 clamp(32px,4vw,46px)/1.15 Georgia,serif;margin:12px 0}.section-head p{color:var(--muted);line-height:1.7}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{padding:27px;border:1px solid var(--line);border-radius:22px;background:#fff;min-height:210px}.card .num{font:italic 25px Georgia;color:var(--rose)}.card h3{font:500 23px Georgia;margin:18px 0 10px}.card p{color:var(--muted);font-size:14px;line-height:1.7;margin:0}
-    .promise{background:var(--plum);color:#fff8f4}.promise .section-head p{color:#d8cbd5}.promise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}.promise-grid h3{font:500 21px Georgia}.promise-grid p{font-size:14px;line-height:1.7;color:#d8cbd5}
-    .closing{text-align:center;background:linear-gradient(130deg,#f8e8e2,#f4edf2)}.closing h2{font:500 clamp(34px,5vw,52px) Georgia;margin:12px 0}.closing p{color:var(--muted);line-height:1.7;margin:0 auto 25px;max-width:580px}
-    footer{padding:28px 0;color:#887b85;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{font-family:Georgia,serif;letter-spacing:.1em;color:var(--plum)}
-    @media(max-width:760px){nav{gap:14px}nav .nav-link{display:none}.hero{padding:65px 0}.hero-grid{grid-template-columns:1fr;gap:35px}.art{min-height:280px;max-width:430px;width:100%;margin:auto}.cards,.promise-grid{grid-template-columns:1fr}.card{min-height:0}section{padding:58px 0}}
+    :root {
+      --ivory: #F8F5F1;
+      --ivory-deep: #F1ECE7;
+      --blush: #EBCFCB;
+      --blush-light: #F5E5E2;
+      --rose-muted: #C99E9C;
+      --grey: #DCD9D7;
+      --text: #393638;
+      --muted: #777174;
+      --white: #FFFFFF;
+      --line: #E8E1DC;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(248,245,241,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 29px;
+      letter-spacing: .13em;
+      font-weight: 500;
+    }
+
+    .brand span {
+      color: var(--rose-muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 13px 24px;
+      border-radius: 30px;
+      background: var(--text);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--text);
+      transition: .2s ease;
+    }
+
+    .button:hover {
+      background: #555052;
+      transform: translateY(-2px);
+    }
+
+    .button-light {
+      background: transparent;
+      color: var(--text);
+      border-color: #CFC5C0;
+    }
+
+    .button-light:hover {
+      background: var(--white);
+    }
+
+    .hero {
+      padding: 82px 0 88px;
+      background:
+        radial-gradient(ellipse at 85% 20%, #F2DEDA 0%, transparent 38%),
+        linear-gradient(135deg, #FAF7F3, #F4EAE6 65%, #F1EDEA);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: #A77D7C;
+      text-transform: uppercase;
+      letter-spacing: .19em;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(43px, 6vw, 70px);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -.035em;
+      margin: 20px 0;
+      max-width: 650px;
+    }
+
+    .hero-copy {
+      color: #716B6D;
+      font-size: 17px;
+      line-height: 1.85;
+      max-width: 550px;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .floral-card {
+      min-height: 405px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 48% 48% 30px 30px;
+      background: linear-gradient(150deg, #F5E7E2, #EBCFCB 65%, #E3D8D3);
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: 0 25px 65px rgba(110,82,82,.10);
+    }
+
+    .floral-card::before,
+    .floral-card::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 50%;
+    }
+
+    .floral-card::after {
+      width: 210px;
+      height: 210px;
+    }
+
+    .flower {
+      position: relative;
+      z-index: 1;
+      width: 190px;
+      height: 190px;
+      opacity: .92;
+    }
+
+    .flower svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .floral-caption {
+      position: absolute;
+      bottom: 27px;
+      color: #78686A;
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-style: italic;
+      letter-spacing: .04em;
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 690px;
+      margin: 0 auto 42px;
+    }
+
+    .section-heading h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.2;
+      margin: 14px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 29px;
+      min-height: 220px;
+    }
+
+    .card-number {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-style: italic;
+      color: var(--rose-muted);
+    }
+
+    .card h3 {
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-weight: 400;
+      margin: 19px 0 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .values {
+      background: #EEE9E6;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+
+    .value-grid h3 {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .value-grid p {
+      color: #716B6D;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .closing {
+      text-align: center;
+      background: linear-gradient(135deg, #F8F0EC, #F1E5E2);
+    }
+
+    .closing h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(34px, 5vw, 52px);
+      margin: 16px 0;
+    }
+
+    .closing p {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer strong {
+      font-family: Georgia, serif;
+      letter-spacing: .13em;
+      color: var(--text);
+      font-size: 17px;
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        min-height: 68px;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      nav .nav-link {
+        display: none;
+      }
+
+      .hero {
+        padding: 58px 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .floral-card {
+        min-height: 310px;
+        max-width: 430px;
+        width: 100%;
+        margin: auto;
+      }
+
+      .cards,
+      .value-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 0;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <header><div class="wrap" style="display:flex;align-items:center;justify-content:space-between"><a class="brand" href="#" aria-label="LAIMAŹ home">LAIMA<span>Ź</span></a><nav aria-label="Main navigation"><a class="nav-link" href="#approach">Our approach</a><a class="nav-link" href="#values">What matters</a><a class="btn" href="auth.html">Join LAIMAŹ</a></nav></div></header>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="LAIMAŹ home">
+        LAIMA<span>Ź</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a class="nav-link" href="#approach">Our approach</a>
+        <a class="nav-link" href="#values">Our values</a>
+        <a class="button" href="auth.html">Join LAIMAŹ</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">A more intentional kind of dating</div><h1>Let the first spark lead somewhere meaningful.</h1><p>Meet people with intention, discover the person behind the profile, and build a connection with a future in mind. Dating that leaves room for a real story.</p><div class="actions"><a class="btn" href="auth.html">Create your account</a><a class="btn secondary" href="#approach">Discover our approach</a></div></div><div class="art" aria-label="Abstract rose and plum artwork"><div class="art-mark">L</div><div class="art-note">Meet genuinely · Connect deeply</div></div></div></section>
-    <section id="approach"><div class="wrap"><div class="section-head"><div class="eyebrow">Not just another swipe</div><h2>Connection first. Direction always.</h2><p>LAIMAŹ brings the ease of modern dating together with the intention of finding a lasting partner. Take your time, be yourself, and decide what feels right.</p></div><div class="cards"><article class="card"><div class="num">01</div><h3>Show your real self</h3><p>Build a profile around your personality, values and the little things that make you, you.</p></article><article class="card"><div class="num">02</div><h3>Meet with intention</h3><p>Discover people who are also looking for a meaningful relationship, not a rushed decision.</p></article><article class="card"><div class="num">03</div><h3>Let trust grow</h3><p>Start a conversation, get to know each other and choose your next step at your own pace.</p></article></div></div></section>
-    <section class="promise" id="values"><div class="wrap"><div class="section-head"><div class="eyebrow" style="color:#e7b8bf">The foundation</div><h2>Good connections need good foundations.</h2><p>Our product is being built around respect, clarity and control at every step.</p></div><div class="promise-grid"><div><h3>Choice</h3><p>Your preferences and boundaries should guide your experience.</p></div><div><h3>Privacy</h3><p>Your personal information should stay protected and shared thoughtfully.</p></div><div><h3>Respect</h3><p>Consent, honest intentions and considerate behaviour come first.</p></div></div></div></section>
-    <section class="closing"><div class="wrap"><div class="eyebrow">Your story, your pace</div><h2>Make room for something real.</h2><p>LAIMAŹ is being built for adults seeking genuine dating and a relationship with marriage in mind. We're at an early stage and growing carefully.</p><a class="btn" href="auth.html">Join the early community</a></div></section>
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div>
+          <div class="eyebrow">Where meaningful connections begin</div>
+
+          <h1>
+            Where your story finds its direction.
+          </h1>
+
+          <p class="hero-copy">
+            Meet people with intention. Discover genuine connections.
+            Explore dating, meaningful relationships and the possibility
+            of a beautiful future together.
+          </p>
+
+          <div class="actions">
+            <a class="button" href="auth.html">
+              Create your account
+            </a>
+
+            <a class="button button-light" href="#approach">
+              Discover LAIMAŹ
+            </a>
+          </div>
+        </div>
+
+        <div class="floral-card" aria-label="Magnolia-inspired floral artwork">
+          <div class="flower">
+            <svg viewBox="0 0 200 200" fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+
+              <g stroke="#A98280" stroke-width="1.8">
+                <path d="M100 104 C75 77 76 39 100 16 C124 39 125 77 100 104Z"
+                      fill="#FFF9F5"/>
+                <path d="M99 104 C57 94 35 65 46 39 C77 45 98 69 99 104Z"
+                      fill="#F8EEEA"/>
+                <path d="M101 104 C143 94 165 65 154 39 C123 45 102 69 101 104Z"
+                      fill="#F8EEEA"/>
+                <path d="M98 106 C55 117 35 145 49 167 C78 157 96 135 98 106Z"
+                      fill="#FFF9F5"/>
+                <path d="M102 106 C145 117 165 145 151 167 C122 157 104 135 102 106Z"
+                      fill="#FFF9F5"/>
+                <path d="M100 100 C85 77 91 54 100 43 C109 54 115 77 100 100Z"
+                      fill="#F5E1DC"/>
+              </g>
+
+              <circle cx="100" cy="103" r="10" fill="#D6B3A8"/>
+              <circle cx="100" cy="103" r="4" fill="#F7E7DD"/>
+
+              <path d="M100 113 C96 135 88 150 76 163"
+                    stroke="#A98280" stroke-width="1.6"/>
+              <path d="M77 161 C56 149 51 136 54 127"
+                    stroke="#A98280" stroke-width="1.5"/>
+              <path d="M77 161 C94 147 106 140 121 140"
+                    stroke="#A98280" stroke-width="1.5"/>
+            </svg>
+          </div>
+
+          <div class="floral-caption">
+            A little more meaning. A little more heart.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">A different kind of beginning</div>
+          <h2>Connection first. Your intentions matter.</h2>
+          <p>
+            Whether you're open to dating, seeking a serious relationship
+            or hoping to find a life partner, your journey should begin
+            with honesty and choice.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-number">01</div>
+            <h3>Be yourself</h3>
+            <p>
+              Create a profile that reflects your personality,
+              interests, values and what makes you unique.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">02</div>
+            <h3>Be clear about what you seek</h3>
+            <p>
+              Express your relationship intentions, from exploring
+              dating to finding a long-term or marriage-minded partner.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">03</div>
+            <h3>Let connection grow</h3>
+            <p>
+              Discover people, start conversations and get to know
+              each other at a pace that feels comfortable.
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="values" id="values">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">What we believe in</div>
+          <h2>Every meaningful connection deserves respect.</h2>
+          <p>
+            A thoughtful dating experience should give people
+            confidence, clarity and control.
+          </p>
+        </div>
+
+        <div class="value-grid">
+          <div>
+            <h3>Choice</h3>
+            <p>
+              Your preferences, intentions and boundaries
+              should always matter.
+            </p>
+          </div>
+
+          <div>
+            <h3>Privacy</h3>
+            <p>
+              Your personal information deserves care
+              and thoughtful protection.
+            </p>
+          </div>
+
+          <div>
+            <h3>Respect</h3>
+            <p>
+              Consent, honesty and considerate behaviour
+              belong at the heart of dating.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container">
+        <div class="eyebrow">Your journey. Your pace.</div>
+
+        <h2>Make room for something meaningful.</h2>
+
+        <p>
+          LAIMAŹ is being built for adults who want more from dating:
+          genuine conversations, meaningful relationships and the
+          freedom to explore a future together.
+        </p>
+
+        <a class="button" href="auth.html">
+          Begin your LAIMAŹ journey
+        </a>
+      </div>
+    </section>
   </main>
-  <footer><div class="wrap foot"><strong>LAIMAŹ</strong><span>Where dating finds direction.</span><span>© 2026 LAIMAŹ · Made with intention</span></div></footer>
+
+  <footer>
+    <div class="container footer-content">
+      <strong>LAIMAŹ</strong>
+      <span>Where dating finds direction.</span>
+      <span>© 2026 LAIMAŹ</span>
+    </div>
+  </footer>
 </body>
 </html>
