@@ -14,7 +14,7 @@ header{height:76px;display:flex;align-items:center;justify-content:space-between
 nav{display:flex;align-items:center;gap:30px;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase}nav a{color:#786b62;text-decoration:none}
 .nav-cta{border:1px solid #887568;border-radius:30px;padding:12px 20px}
 .hero{min-height:calc(100svh - 76px);display:grid;place-items:center;padding:46px 22px 62px;background:radial-gradient(ellipse at 50% 45%,#fffdf9 0%,#f8f5ef 70%)}
-.brand-art{width:min(760px,94vw);aspect-ratio:1/1;position:relative;display:grid;place-items:center}
+.brand-art{width:min(760px,94vw);display:grid;place-items:center}.brand-logo{display:block;width:100%;height:auto;object-fit:contain}
 .frame{position:absolute;inset:5.5%;width:89%;height:89%;overflow:visible}
 .center{position:relative;z-index:2;text-align:center;width:76%;margin-top:1%}
 .monogram{font-size:clamp(145px,28vw,300px);line-height:.76;font-weight:400;letter-spacing:-.1em;color:#8d786b;text-shadow:0 1px #fff}
@@ -38,18 +38,7 @@ footer{text-align:center;border-top:1px solid #e9e1d8;padding:24px;color:#97877c
 <header><a class="brand" href="#">LAIMAŹ</a><nav><a href="#story">Our story</a><a href="#story">Our values</a><a class="nav-cta" href="auth.html">Join LAIMAŹ</a></nav></header>
 <main>
 <section class="hero" aria-label="LAIMAŹ floral brand identity">
-<div class="brand-art">
-<svg class="frame" viewBox="0 0 700 700" aria-hidden="true"><path d="M350 18 Q390 78 470 76 L600 76 Q630 76 630 108 L630 160 L656 160 L656 535 L630 535 L630 590 Q630 622 598 622 L470 622 Q390 622 350 682 Q310 622 230 622 L102 622 Q70 622 70 590 L70 535 L44 535 L44 160 L70 160 L70 108 Q70 76 102 76 L230 76 Q310 78 350 18Z" fill="none" stroke="#a99584" stroke-width="1.7"/><path d="M350 29 Q393 87 472 87 L590 87 Q618 87 618 115 L618 172 L644 172 L644 523 L618 523 L618 583 Q618 611 590 611 L472 611 Q393 611 350 671 Q307 611 228 611 L110 611 Q82 611 82 583 L82 523 L56 523 L56 172 L82 172 L82 115 Q82 87 110 87 L228 87 Q307 87 350 29Z" fill="none" stroke="#c6b4a5" stroke-width="1"/></svg>
-<svg class="flora top" viewBox="0 0 340 340" aria-hidden="true">
-<g fill="none" stroke="#b49c8b" stroke-width="2"><path d="M-8 300 Q70 210 115 110 Q145 50 225 10"/><path d="M60 220 Q20 150 12 90 M102 145 Q160 145 220 105 M160 80 Q150 35 160 5"/></g>
-<g fill="#fffdfa" stroke="#c7b1a2" stroke-width="1.5"><ellipse cx="54" cy="75" rx="29" ry="58" transform="rotate(-35 54 75)"/><ellipse cx="91" cy="54" rx="28" ry="58" transform="rotate(8 91 54)"/><ellipse cx="117" cy="83" rx="28" ry="57" transform="rotate(42 117 83)"/><ellipse cx="75" cy="111" rx="27" ry="55" transform="rotate(-75 75 111)"/><ellipse cx="46" cy="125" rx="25" ry="52" transform="rotate(-115 46 125)"/></g><circle cx="79" cy="91" r="12" fill="#d9b8aa"/><g fill="#fffdfb" stroke="#c6aa9b"><ellipse cx="221" cy="35" rx="9" ry="26" transform="rotate(38 221 35)"/><ellipse cx="244" cy="54" rx="9" ry="25" transform="rotate(80 244 54)"/><ellipse cx="210" cy="62" rx="9" ry="24" transform="rotate(10 210 62)"/></g>
-</svg>
-<svg class="flora bottom" viewBox="0 0 340 340" aria-hidden="true">
-<g fill="none" stroke="#b49c8b" stroke-width="2"><path d="M-8 300 Q70 210 115 110 Q145 50 225 10"/><path d="M60 220 Q20 150 12 90 M102 145 Q160 145 220 105 M160 80 Q150 35 160 5"/></g>
-<g fill="#fffdfa" stroke="#c7b1a2" stroke-width="1.5"><ellipse cx="54" cy="75" rx="29" ry="58" transform="rotate(-35 54 75)"/><ellipse cx="91" cy="54" rx="28" ry="58" transform="rotate(8 91 54)"/><ellipse cx="117" cy="83" rx="28" ry="57" transform="rotate(42 117 83)"/><ellipse cx="75" cy="111" rx="27" ry="55" transform="rotate(-75 75 111)"/><ellipse cx="46" cy="125" rx="25" ry="52" transform="rotate(-115 46 125)"/></g><circle cx="79" cy="91" r="12" fill="#d9b8aa"/><g fill="#fffdfb" stroke="#c6aa9b"><ellipse cx="221" cy="35" rx="9" ry="26" transform="rotate(38 221 35)"/><ellipse cx="244" cy="54" rx="9" ry="25" transform="rotate(80 244 54)"/><ellipse cx="210" cy="62" rx="9" ry="24" transform="rotate(10 210 62)"/></g>
-</svg>
-<div class="center"><div class="monogram">L</div><div class="wordmark">LAIMAŹ</div><div class="rule"><span>✦</span></div><div class="tagline">Where dating finds direction.</div></div>
-</div>
+<div class="brand-art"><img class="brand-logo" src="IMG_0677.jpeg" alt="LAIMAŹ — Where dating finds direction"></div>
 </section>
 <section class="intro" id="story"><div class="kicker">Where meaningful connections begin</div><h1>Where your story finds its direction.</h1><p>Meet people with intention. Discover genuine connections. Explore dating, meaningful relationships and the possibility of a beautiful future together.</p><a class="button" href="auth.html">Begin your LAIMAŹ journey</a></section>
 </main>
