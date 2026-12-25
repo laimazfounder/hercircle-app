@@ -8,9 +8,9 @@
 :root{--paper:#f8f4ee;--ink:#77665c;--line:#b9a294;--soft:#e9ddd2;--rose:#d8a6a0}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
 a{color:inherit;text-decoration:none}.masthead{min-height:100svh;display:grid;place-items:center;padding:34px 22px;background:radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.72),transparent 65%),linear-gradient(135deg,#f6f0e9,#fbf8f3 52%,#f1e9df)}
-.brand-art{position:relative;width:min(100%,900px);aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
-.brand-art:before{content:"";position:absolute;inset:7% 8%;border:1.5px solid #bca99b;clip-path:polygon(50% 0,56% 7%,76% 7%,84% 12%,94% 12%,94% 23%,100% 23%,100% 77%,94% 77%,94% 88%,84% 88%,76% 93%,56% 93%,50% 100%,44% 93%,24% 93%,16% 88%,6% 88%,6% 77%,0 77%,0 23%,6% 23%,6% 12%,16% 12%,24% 7%,44% 7%)}
-.brand-art:after{content:"";position:absolute;inset:8.2% 9.2%;border:1px solid rgba(188,169,155,.8);clip-path:polygon(50% 0,56% 7%,76% 7%,84% 12%,94% 12%,94% 23%,100% 23%,100% 77%,94% 77%,94% 88%,84% 88%,76% 93%,56% 93%,50% 100%,44% 93%,24% 93%,16% 88%,6% 88%,6% 77%,0 77%,0 23%,6% 23%,6% 12%,16% 12%,24% 7%,44% 7%)}
+.brand-art{position:relative;width:min(100%,900px);display:grid;place-items:center}.brand-logo{display:block;width:100%;height:auto;object-fit:contain}
+
+
 .brand-center{position:relative;z-index:2;text-align:center;width:80%;margin-top:2%}
 .monogram{font-size:clamp(150px,26vw,310px);line-height:.72;font-weight:400;letter-spacing:-.1em;color:#9a8478;text-shadow:1px 2px 0 rgba(255,255,255,.65);margin:0 auto 30px;padding-right:.1em}
 .wordmark{font-size:clamp(35px,7vw,76px);letter-spacing:.24em;font-weight:400;margin:0 0 25px;padding-left:.24em;color:#756258}
@@ -26,20 +26,7 @@ a{color:inherit;text-decoration:none}.masthead{min-height:100svh;display:grid;pl
 <body>
 <main>
 <section class="masthead" aria-label="LAIMAŹ brand identity">
-<div class="brand-art">
-<svg class="flower top" viewBox="0 0 360 360" role="img" aria-label="Soft ivory magnolia flowers">
-<defs><radialGradient id="petal" cx="48%" cy="43%"><stop stop-color="#fffefa"/><stop offset=".68" stop-color="#f8eee7"/><stop offset="1" stop-color="#dfcfc4"/></radialGradient><linearGradient id="stem" x2="1" y2="1"><stop stop-color="#9b927d"/><stop offset="1" stop-color="#c5b7a4"/></linearGradient></defs>
-<path d="M18 340Q100 230 155 125T325 8M92 264Q50 180 18 153M150 140Q205 90 260 80" fill="none" stroke="url(#stem)" stroke-width="3"/>
-<g fill="url(#petal)" stroke="#dfd0c5" stroke-width="1.5">
-<ellipse cx="115" cy="95" rx="46" ry="83" transform="rotate(-37 115 95)"/><ellipse cx="155" cy="70" rx="43" ry="78" transform="rotate(18 155 70)"/><ellipse cx="192" cy="112" rx="42" ry="79" transform="rotate(62 192 112)"/><ellipse cx="145" cy="145" rx="45" ry="78" transform="rotate(125 145 145)"/><ellipse cx="95" cy="143" rx="38" ry="72" transform="rotate(164 95 143)"/>
-</g><path d="M135 105q25-30 44 2q-8 35-29 42q-21-14-15-44" fill="#d7a18e" opacity=".8"/>
-<g fill="#fff" stroke="#d9cbbd"><circle cx="30" cy="153" r="7"/><circle cx="47" cy="132" r="6"/><circle cx="64" cy="152" r="6"/><circle cx="260" cy="80" r="8"/><circle cx="278" cy="65" r="6"/><circle cx="292" cy="85" r="6"/></g>
-</svg>
-<svg class="branch one" viewBox="0 0 220 240" aria-hidden="true"><path d="M12 228Q75 145 196 12M65 161Q25 115 18 77M111 105Q160 92 190 58" fill="none" stroke="#a69a85" stroke-width="2"/><g fill="#fffdf8" stroke="#d8cabe"><circle cx="18" cy="76" r="13"/><circle cx="4" cy="93" r="10"/><circle cx="34" cy="96" r="10"/><circle cx="190" cy="58" r="12"/><circle cx="174" cy="43" r="9"/><circle cx="205" cy="39" r="9"/></g></svg>
-<div class="brand-center"><div class="monogram" aria-hidden="true">L</div><h1 class="wordmark">LAIMAŹ</h1><div class="divider"><span class="star">✦</span></div><p class="tagline">Where dating finds direction.</p></div>
-<svg class="flower bottom" viewBox="0 0 360 360" aria-hidden="true"><defs><radialGradient id="petal2" cx="48%" cy="43%"><stop stop-color="#fffefa"/><stop offset=".68" stop-color="#f8eee7"/><stop offset="1" stop-color="#dfcfc4"/></radialGradient></defs><path d="M18 340Q100 230 155 125T325 8M92 264Q50 180 18 153M150 140Q205 90 260 80" fill="none" stroke="#a99c87" stroke-width="3"/><g fill="url(#petal2)" stroke="#dfd0c5" stroke-width="1.5"><ellipse cx="115" cy="95" rx="46" ry="83" transform="rotate(-37 115 95)"/><ellipse cx="155" cy="70" rx="43" ry="78" transform="rotate(18 155 70)"/><ellipse cx="192" cy="112" rx="42" ry="79" transform="rotate(62 192 112)"/><ellipse cx="145" cy="145" rx="45" ry="78" transform="rotate(125 145 145)"/><ellipse cx="95" cy="143" rx="38" ry="72" transform="rotate(164 95 143)"/></g><path d="M135 105q25-30 44 2q-8 35-29 42q-21-14-15-44" fill="#d7a18e" opacity=".8"/></svg>
-<svg class="branch two" viewBox="0 0 220 240" aria-hidden="true"><path d="M12 228Q75 145 196 12M65 161Q25 115 18 77M111 105Q160 92 190 58" fill="none" stroke="#a69a85" stroke-width="2"/><g fill="#fffdf8" stroke="#d8cabe"><circle cx="18" cy="76" r="13"/><circle cx="4" cy="93" r="10"/><circle cx="34" cy="96" r="10"/><circle cx="190" cy="58" r="12"/><circle cx="174" cy="43" r="9"/><circle cx="205" cy="39" r="9"/></g></svg>
-</div></section>
+<div class="brand-art"><img class="brand-logo" src="IMG_0677.jpeg" alt="LAIMAŹ — Where dating finds direction"></div></section>
 <section class="below"><h2>Make room for something meaningful.</h2><p>Meet people with intention. Explore genuine conversations, meaningful relationships and the possibility of a beautiful future together.</p><a class="join" href="auth.html">Begin your LAIMAŹ journey</a></section>
 </main>
 </body></html>
